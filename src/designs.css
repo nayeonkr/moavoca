@@ -1,0 +1,83 @@
+/* 디자인 후보. 하나를 고르면 그 내용만 style.css로 옮기고 이 파일은 지운다. */
+[data-design='1'], [data-design='2'], [data-design='4'], [data-design='5'] {
+  --ja: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+  --ko: var(--ui);
+  --zh: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --en: var(--ui);
+}
+
+/* 한 줄에 한 언어씩 */
+[data-design='1'] .sheet, [data-design='3'] .sheet, [data-design='4'] .sheet { grid-template-columns: 1fr; gap: 0; background: none; }
+
+/* 1 여백: 흰 바탕에 글자만 */
+[data-design='1'] {
+  --bg: #ffffff; --surface: #ffffff; --ink: #000000; --soft: #6a6a6a; --line: #cccccc; --hair: #ececec;
+  --accent: #000000; --closed: #f5f5f5; --radius: 0px;
+}
+[data-design='1'] .sheet { border: 0; gap: 1.75rem; padding: 1rem 0; }
+[data-design='1'] .cell { border: 0; min-height: 0; padding: 0 3rem 0 0; text-align: left; }
+[data-design='1'] .cell-lang { position: static; }
+[data-design='1'] .cell .speak { top: 1rem; right: 0; }
+[data-design='1'] .slots { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+[data-design='1'] .slot { width: auto; min-height: 3.25rem; }
+[data-design='1'] .slot-closed { padding: 0 1rem; }
+[data-design='1'] .slot .term { font-size: 2.5rem; font-weight: 600; }
+[data-design='1'] .cell:first-child .term:not(.term-en) { font-size: 3.5rem; }
+[data-design='1'] .slot .term-en { font-size: 1.75rem; font-weight: 400; }
+[data-design='1'] .question { border-width: 0 0 1px; }
+
+/* 2 카드: 연회색 바탕에 둥근 카드 한 장 */
+[data-design='2'] {
+  --bg: #eef0f5; --surface: #ffffff; --ink: #1d2433; --soft: #5f6a80; --line: #cfd5e2; --hair: #dde1ea;
+  --accent: #2f5bea; --closed: #f1f4fb; --radius: 14px;
+}
+[data-design='2'] .sheet, [data-design='2'] .question { border: 0; border-radius: 24px; }
+[data-design='2'] .sheet { padding: .5rem; gap: 0; background: var(--surface); }
+[data-design='2'] .cell { border: 0; }
+[data-design='2'] .btn:not(.primary) { border-color: transparent; color: var(--accent); }
+[data-design='2'] .words li > button[aria-current] { border-radius: var(--radius); }
+
+/* 3 줄노트: 파란 가로줄과 왼쪽 빨간 세로줄 */
+[data-design='3'] {
+  --bg: #ffffff; --surface: #ffffff; --ink: #24324a; --soft: #5e6d86; --line: #9dbfe0; --hair: #cfe0f0;
+  --accent: #24324a; --closed: #f0f6fc; --radius: 4px;
+}
+[data-design='3'] .sheet { border-width: 1px 0 0; background: linear-gradient(#e58a8a, #e58a8a) 4.25rem 0 / 1px 100% no-repeat; }
+[data-design='3'] .cell { background: none; min-height: 5.5rem; padding: .5rem 3rem .5rem 5.25rem; text-align: left; border-width: 0 0 1px; border-color: var(--line); }
+[data-design='3'] .cell-lang { top: 50%; left: 0; transform: translateY(-50%); }
+[data-design='3'] .cell .speak { top: 50%; transform: translateY(-50%); right: 0; }
+[data-design='3'] .slots { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; }
+[data-design='3'] .slot { width: auto; min-height: 3rem; }
+[data-design='3'] .slot-closed { padding: 0 1rem; }
+[data-design='3'] .slot .term { font-size: 2.25rem; }
+[data-design='3'] .slot .term-en { font-size: 1.6rem; }
+
+/* 4 색면: 화면 전체를 초록 한 색으로 */
+[data-design='4'] {
+  --bg: #12604a; --surface: #12604a; --ink: #ffffff; --soft: #c3ddd3; --line: #7fb3a0; --hair: #35806a;
+  --accent: #ffffff; --on-accent: #0d4a39; --closed: #1c6f57; --danger: #ffd0c7; --radius: 10px;
+}
+[data-design='4'] .sheet, [data-design='4'] .question { border: 0; }
+[data-design='4'] .cell { min-height: 0; padding: 1rem 0; border-width: 0 0 1px; }
+[data-design='4'] .cell:first-child { padding: 2.75rem 0 2rem; }
+[data-design='4'] .cell:first-child .term { font-size: min(5rem, 60cqw / var(--fit)); }
+[data-design='4'] .cell:not(:first-child) .slots { display: flex; justify-content: center; padding: 0 3rem 0 3.75rem; }
+[data-design='4'] .cell:not(:first-child) .slot { flex: 1; min-height: 3.25rem; }
+[data-design='4'] .cell:not(:first-child) .term { font-size: min(2rem, 60cqw / var(--fit) / 2); }
+[data-design='4'] .cell .term-en.term-en.term-en { font-size: 1.5rem; }
+[data-design='4'] .cell-lang { left: 0; }
+[data-design='4'] .cell:not(:first-child) .cell-lang { top: 2.6rem; transform: translateY(-50%); }
+[data-design='4'] .cell .speak { right: 0; }
+[data-design='4'] .cell:not(:first-child) .speak { top: 2.6rem; transform: translateY(-50%); }
+[data-design='4'] .words li > button[aria-current] { background: var(--closed); }
+
+/* 5 밤: 어두운 남색과 옅은 노랑 */
+[data-design='5'] {
+  color-scheme: only dark;
+  --bg: #1a2030; --surface: #232b3e; --ink: #eef1f7; --soft: #a5b0c5; --line: #4a5670; --hair: #343e55;
+  --accent: #f3d98b; --on-accent: #1a2030; --closed: #2c364c; --danger: #ffb4a8; --radius: 10px;
+}
+[data-design='5'] .sheet { border: 0; gap: .5rem; background: none; }
+[data-design='5'] .cell { border: 0; background: var(--surface); border-radius: var(--radius); }
+[data-design='5'] .question { border: 0; border-radius: var(--radius); }
+[data-design='5'] .btn:not(.primary) { border-color: var(--line); }
